@@ -1,0 +1,46 @@
+<h1 class="mb-4">Electronics Store</h1>
+<p class="lead">Welcome to our online store for cutting-edge electronics!</p>
+
+<%= form_with url: root_path, method: :get, local: true, class: "mb-4" do |form| %>
+  <div class="row g-3">
+    <div class="col-12 col-md-6">
+      <%= form.label :query, "Search Products:", class: "form-label" %>
+      <%= form.text_field :query, class: "form-control" %>
+    </div>
+    <div class="col-12 col-md-4">
+      <%= form.label :category_id, "Category:", class: "form-label" %>
+      <%= form.select :category_id, options_from_collection_for_select(Category.all, :id, :name, params[:category_id]), { include_blank: "All Categories" }, class: "form-select" %>
+    </div>
+    <div class="col-12 col-md-2 d-flex align-items-end">
+      <%= form.submit "Search", class: "btn btn-primary w-100" %>
+    </div>
+  </div>
+<% end %>
+
+<h2 class="d-none d-md-block">Categories</h2>
+<ul class="list-group mb-4 d-none d-md-block">
+  <% Category.all.each do |category| %>
+    <li class="list-group-item"><%= link_to category.name, root_path(category_id: category.id) %></li>
+  <% end %>
+  <li class="list-group-item"><%= link_to "All Products", root_path %></li>
+</ul>
+
+<% if @category %>
+  <h3><%= @category.name %></h3>
+<% else %>
+  <h3>All Products</h3>
+<% end %>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+  <%= render partial: "product_card", collection: @products, as: :product %>
+</div>
+
+<!-- 手动分页链接 -->
+<div class="mt-4 d-flex justify-content-center gap-2">
+  <% if @current_page > 1 %>
+    <%= link_to "Previous", root_path(page: @current_page - 1, query: params[:query], category_id: params[:category_id]), class: "btn btn-outline-primary" %>
+  <% end %>
+  <span class="align-self-center">Page <%= @current_page %> of <%= @total_pages %></span>
+  <% if @current_page < @total_pages %>
+    <%= link_to "Next", root_path(page: @current_page + 1, query: params[:query], category_id: params[:category_id]), class: "btn btn-outline-primary" %>
+  <% end %>
+</div>
