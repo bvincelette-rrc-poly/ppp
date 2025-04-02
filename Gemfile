@@ -16,6 +16,12 @@ gem "turbo-rails"
 gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
+# Bootstrap for styling
+gem 'bootstrap', '~> 5.3.0'
+# Sprockets for asset pipeline
+gem "sprockets-rails"
+# Sass for stylesheets
+gem "sassc-rails"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
@@ -28,6 +34,7 @@ gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
 
+# Faker for generating fake data
 gem 'faker'
 
 # Reduces boot times through caching; required in config/boot.rb
@@ -43,7 +50,7 @@ gem "thruster", require: false
 # gem "image_processing", "~> 1.2"
 
 group :development, :test do
-  # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
+  # Debugging tools
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
 
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
@@ -56,6 +63,10 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+
+  # Rubocop for linting
+  gem "rubocop", require: false
+  gem "rubocop-rails", require: false
 end
 
 group :test do

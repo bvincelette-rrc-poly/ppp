@@ -6,9 +6,9 @@
         <p class="card-text"><%= @product.description %></p>
         <p class="card-text">Price: <%= number_to_currency(@product.price) %></p>
         <p class="card-text">Stock: <%= @product.stock %></p>
+        
         <div class="d-flex gap-2">
           <%= button_to "Add to Cart", add_to_cart_product_path(@product), method: :post, class: "btn btn-primary" %>
-          <%= link_to "Back to Store", root_path, class: "btn btn-secondary" %>
         </div>
       </div>
     </div>

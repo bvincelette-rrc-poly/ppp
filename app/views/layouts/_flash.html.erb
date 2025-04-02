@@ -1,0 +1,7 @@
+<% if flash[:success] %>
+  <p class="alert alert-success"><%= flash[:success] %></p>
+<% elsif notice %>
+  <p class="alert alert-info"><%= notice %></p>
+<% elsif alert %>
+  <p class="alert alert-danger"><%= alert %></p>
+<% end %>
